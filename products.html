@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 30px;
+    }
+    h1 { color: #771459; }
+    .product-section {
+      margin-top: 40px;
+      text-align: left;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    h2 {
+      color: #444;
+      border-bottom: 2px solid #751358;
+      padding-bottom: 5px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: #6e266a;
+      margin: 6px 0;
+      padding: 10px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome to Products Dashboard</h1>
+
+  <div id="productsContainer"></div>
+
+  <script>
+    let products = {
+      mobiles: [
+        { brand: "Apple", model: "iPhone 15" },
+        { brand: "Samsung", model: "Galaxy S24" },
+        { brand: "Xiaomi", model: "Mi 13" },
+      ],
+      smartwatches: [
+        { brand: "Apple", model: "Watch Series 9" },
+        { brand: "Samsung", model: "Galaxy Watch 6" }
+      ],
+      ipads: [
+        { brand: "Apple", model: "iPad Pro M2" },
+        { brand: "Huawei", model: "MatePad 11" }
+      ],
+      laptops: [
+        { brand: "Dell", model: "XPS 15" },
+        { brand: "HP", model: "Spectre x360" },
+        { brand: "Apple", model: "MacBook Air M3" }
+      ]
+    };
+
+    // Console display
+    console.log("📱 Mobiles:", products.mobiles);
+    console.log("⌚ Smartwatches:", products.smartwatches);
+    console.log("📒 iPads:", products.ipads);
+    console.log("💻 Laptops:", products.laptops);
+
+    // Page Display
+    let container = document.getElementById("productsContainer");
+
+    for (let category in products) {
+      let section = document.createElement("div");
+      section.classList.add("product-section");
+
+      let title = document.createElement("h2");
+      title.innerText = category.charAt(0).toUpperCase() + category.slice(1);
+      section.appendChild(title);
+
+      let list = document.createElement("ul");
+
+      products[category].forEach(item => {
+        let li = document.createElement("li");
+        li.innerText = `${item.brand} - ${item.model}`;
+        list.appendChild(li);
+      });
+
+      section.appendChild(list);
+      container.appendChild(section);
+    }
+  </script>
+</body>
+</html>
